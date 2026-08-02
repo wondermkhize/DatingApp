@@ -1,14 +1,13 @@
-import { BrowserModule, HammerGestureConfig, HAMMER_GESTURE_CONFIG } from '@angular/platform-browser';
+import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
-import {HttpClientModule} from '@angular/common/http';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { RouterModule } from '@angular/router';
 import { JwtModule } from '@auth0/angular-jwt';
-import { NgxGalleryModule } from 'ngx-gallery-9';
 import { FileUploadModule } from 'ng2-file-upload';
 import { TimeagoModule } from 'ngx-timeago';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
@@ -39,76 +38,62 @@ import { ListsResolver } from './_resolvers/lists.resolver';
 import { MessagesResolver } from './_resolvers/messages.resolver';
 import { MemberMessagesComponent } from './members/member-messages/member-messages.component';
 
-
-
-
 export function tokenGetter() {
-   return localStorage.getItem('token');
-}
-
-export class CustomHammerConfig extends HammerGestureConfig {
-   overrides = {
-      pinch: { enable: false },
-      rotate: { enable: false }
-   };
+  return localStorage.getItem('token');
 }
 
 @NgModule({
-   declarations: [
-      AppComponent,
-      NavComponent,
-      HomeComponent,
-      RegisterComponent,
-      MemberListComponent,
-      ListsComponent,
-      MessagesComponent,
-      MemberCardComponent,
-      MemberDetailComponent,
-      MemberEditComponent,
-      PhotoEditorComponent,
-      MessagesComponent,
-      MessagesComponent,
-      MemberMessagesComponent
-   ],
-   imports: [
-      BrowserModule,
-      HttpClientModule,
-      FormsModule,
-      ReactiveFormsModule,
-      BrowserAnimationsModule,
-      BsDatepickerModule.forRoot(),
-      BsDropdownModule.forRoot(),
-      PaginationModule.forRoot(),
-      TabsModule.forRoot(),
-      ButtonsModule.forRoot(),
-      RouterModule.forRoot(appRoutes),
-      TimeagoModule.forRoot(),
-      NgxGalleryModule,
-      FileUploadModule,
-      JwtModule.forRoot({
-         config: {
-            tokenGetter: tokenGetter,
-            whitelistedDomains: ['localhost:5000'],
-            blacklistedRoutes: ['localhost:5000/api/auth']
-         }
-      })
-   ],
-   providers: [
-      AuthService,
-      MemberDetailResolver,
-      MemberEditResolver,
-      MemberListResolver,
-      ListsResolver,
-      MessagesResolver,
-      AlertifyService,
-      AuthGuard,
-      PreventUnsavedChanges,
-      UserService,
-      ErrorInterceptorProvider,
-      { provide: HAMMER_GESTURE_CONFIG, useClass: CustomHammerConfig }
-   ],
-   bootstrap: [
-      AppComponent
-   ]
+  declarations: [
+    AppComponent,
+    NavComponent,
+    HomeComponent,
+    RegisterComponent,
+    MemberListComponent,
+    ListsComponent,
+    MessagesComponent,
+    MemberCardComponent,
+    MemberDetailComponent,
+    MemberEditComponent,
+    PhotoEditorComponent,
+    MemberMessagesComponent
+  ],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
+    BrowserAnimationsModule,
+    BsDatepickerModule,
+    BsDropdownModule,
+    PaginationModule,
+    TabsModule,
+    ButtonsModule,
+    RouterModule.forRoot(appRoutes),
+    TimeagoModule.forRoot(),
+    FileUploadModule,
+    JwtModule.forRoot({
+      config: {
+        tokenGetter: tokenGetter,
+        allowedDomains: ['localhost:5000'],
+        disallowedRoutes: ['localhost:5000/api/auth']
+      }
+    })
+  ],
+  providers: [
+    AuthService,
+    MemberDetailResolver,
+    MemberEditResolver,
+    MemberListResolver,
+    ListsResolver,
+    MessagesResolver,
+    AlertifyService,
+    AuthGuard,
+    PreventUnsavedChanges,
+    UserService,
+    ErrorInterceptorProvider
+  ],
+  bootstrap: [
+    AppComponent
+  ]
 })
 export class AppModule { }
