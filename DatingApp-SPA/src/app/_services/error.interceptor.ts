@@ -12,25 +12,26 @@ export class ErrorInterceptor implements HttpInterceptor {
      return next.handle(req).pipe(
        catchError(httpError => {
          if (httpError.status === 401) {
-              return throwError(httpError.statusText);
+              return throwError(() => httpError.statusText);
           }
          if (httpError instanceof HttpErrorResponse) {
               const applicationError = httpError.headers.get('Application-Error');
               if (applicationError) {
-                return throwError(applicationError);
+                return throwError(() => applicationError);
               }
 
               const serverError = httpError.error;
               let modalStateErrors = '';
-              if (serverError.errors && typeof serverError.errors === 'object') {
+              if (serverError?.errors && typeof serverError.errors === 'object') {
                 for (const key in serverError.errors) {
                   if (serverError.errors[key]) {
                     modalStateErrors += serverError.errors[key] + '\n';
                   }
                 }
               }
-              return throwError(modalStateErrors || serverError || 'Server Error');
+              return throwError(() => modalStateErrors || serverError || 'Server Error');
           }
+          return throwError(() => httpError);
        })
      );
   }
