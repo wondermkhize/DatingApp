@@ -1,0 +1,39 @@
+# Cursor / IDE
+.cursor/
+**/.cursor/
+AGENTS.md
+**/AGENTS.md
+.vs/
+.vscode/
+.idea/
+.claude/
+
+# Dependencies & build
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Mobile native noise
+mobile/.expo/
+mobile/dist/
+**/android/.gradle/
+**/android/app/build/
+**/ios/Pods/
